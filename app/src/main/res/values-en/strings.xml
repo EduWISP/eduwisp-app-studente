@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<resources>
+    <string name="app_name">EduWISP Student</string>
+
+    <string name="tab_app">My apps</string>
+    <string name="tab_richieste">Requests</string>
+    <string name="tab_famiglia">Family</string>
+    <string name="tab_regole">Rules</string>
+
+    <string name="aggiorna">Refresh</string>
+    <string name="aggiornamento_chiesto">The tablet is updating with the school.</string>
+    <string name="ultimo_aggiornamento">Last update: %1$s</string>
+    <string name="mai_aggiornato">The tablet has not connected to the school yet.</string>
+
+    <string name="dpc_assente">This tablet does not have the school\'s management app (EduWISP). This app only works on school tablets.</string>
+    <string name="non_autorizzata">The tablet\'s management app does not recognise this app. Ask the school\'s IT support for help.</string>
+    <string name="versione_diversa">This app and the tablet\'s management app have different versions. Ask the school\'s IT support to update them.</string>
+    <string name="stato_not_configured">The tablet is not connected to a school yet.</string>
+    <string name="stato_waiting">The tablet is connecting to the school.</string>
+    <string name="stato_retired">This tablet is no longer managed by the school.</string>
+
+    <string name="sez_sbloccate">Unlocked by the teacher</string>
+    <string name="sbloccata_fino">until %1$s</string>
+    <string name="sez_obbligatorie">Installed by the school</string>
+    <string name="sez_consentite">You can use</string>
+    <string name="sez_sospese">Suspended by the school</string>
+    <string name="senza_elenco">The school does not use a list of allowed apps: it only blocks forbidden apps.</string>
+    <string name="nessuna_app">No apps.</string>
+    <string name="in_installazione">installing</string>
+    <string name="apri">Open</string>
+    <string name="vietata">Forbidden for everyone (e.g. social media, VPN, Tor): it cannot be requested.</string>
+    <string name="chiedi">Ask the school</string>
+    <string name="chiedi_ancora">Ask again</string>
+    <string name="chiedi_titolo">Ask the school for «%1$s»?</string>
+    <string name="chiedi_spiegazione">A teacher of your class decides. Your request and reason are seen by your class teachers, the coordinator, the head teacher and your family.</string>
+    <string name="chiedi_nota">Why do you need it? (optional)</string>
+    <string name="invia">Send</string>
+    <string name="annulla">Cancel</string>
+    <string name="richiesta_inviata">Request ready: it is sent as soon as the tablet is online.</string>
+    <string name="richiesta_non_inviata">This app could not be requested.</string>
+
+    <string name="stato_pending">Pending</string>
+    <string name="stato_approved">Approved</string>
+    <string name="stato_rejected">Rejected</string>
+    <string name="stato_sending">Sending</string>
+    <string name="stato_not_personal">Apps cannot be requested from a shared tablet.</string>
+    <string name="stato_error">Not sent: try again.</string>
+
+    <string name="nessuna_richiesta">You have not requested any apps yet. Suspended apps are in «My apps».</string>
+    <string name="chiesta_il">Requested on %1$s</string>
+    <string name="decisa_il">Decided on %1$s</string>
+    <string name="motivazione_docente">The teacher wrote: %1$s</string>
+    <string name="famiglia_favorevole">Your family agrees.</string>
+    <string name="famiglia_nessun_parere">No opinion from your family.</string>
+
+    <string name="famiglia_titolo">Your family and your data</string>
+    <string name="famiglia_spiegazione">You are 18: you decide whether your family members can keep seeing your school data (class, tablet, apps and requests). You can change your mind at any time.</string>
+    <string name="famiglia_nessuna">You have not chosen yet: for now your family does not see your data.</string>
+    <string name="famiglia_si">You chose to let your family keep access.</string>
+    <string name="famiglia_no">You chose not to let your family keep access.</string>
+    <string name="famiglia_in_invio">Choice saved on the tablet: it reaches the school as soon as the tablet is online.</string>
+    <string name="famiglia_consenti">Keep access</string>
+    <string name="famiglia_nega">Remove access</string>
+    <string name="famiglia_conferma_titolo">Confirm it is you</string>
+    <string name="famiglia_conferma_si">Your family members will be able to see your school data.</string>
+    <string name="famiglia_conferma_no">Your family members will no longer see your school data.</string>
+    <string name="famiglia_serve_blocco">To choose, the tablet needs a screen lock (PIN, pattern or password).</string>
+
+    <string name="regole_titolo">The tablet\'s rules</string>
+    <string name="regole_gestito">This tablet belongs to the school and is managed with EduWISP. The school decides which apps you can use and some settings.</string>
+    <string name="regole_cosa_vede">What the school knows: the apps you request, with your reason; the tablet\'s status (whether it follows the rules and when it last connected).</string>
+    <string name="regole_cosa_non_vede">What the school does NOT see: the list of your apps, the websites you visit, messages, photos and location. Opening a forbidden app sends nothing.</string>
+    <string name="regole_attive">Active settings</string>
+    <string name="regola_camera_disabled">Camera turned off</string>
+    <string name="regola_screen_capture_disabled">Screenshots and screen recording turned off</string>
+    <string name="regola_nessuna">No special settings.</string>
+    <string name="regole_diritti">You can ask the school to see the data it has about you. If you are under 18 you can do it with your family.</string>
+    <string name="informativa">Read the full privacy policy</string>
+    <string name="informativa_url">https://eduwisp.org/docs/en/security-privacy/app-student/</string>
+    <string name="basato_su">Based on EduWISP — https://github.com/EduWISP · version %1$s · free software AGPL-3.0</string>
+</resources>

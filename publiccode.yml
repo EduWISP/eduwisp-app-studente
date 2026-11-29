@@ -1,0 +1,54 @@
+# publiccode.yml — metadati per il catalogo Developers Italia / metadata for the Developers Italia catalogue
+publiccodeYmlVersion: "0"
+
+name: eduwisp-app-studente
+url: "https://github.com/EduWISP/eduwisp-app-studente"
+landingURL: "https://eduwisp.org/docs/decisioni/0023-app-studente/"
+platforms:
+  - android
+
+categories:
+  - it-asset-management
+  - it-management
+
+developmentStatus: concept
+softwareType: "standalone/mobile"
+
+intendedAudience:
+  scope:
+    - education
+  countries:
+    - IT
+
+description:
+  it:
+    shortDescription: "EduWISP — App per lo studente"
+    longDescription: "App Android per lo studente, solo sul tablet della scuola e senza accesso a Internet: le proprie app, l'esito delle richieste di app con la motivazione del docente, la scelta del maggiorenne sull'accesso dei familiari e le regole del tablet spiegate in modo semplice. Fa parte di EduWISP, piattaforma open source e gratuita per la gestione dei dispositivi digitali di proprietà delle scuole, con MDM, gestione scolastica, Family Control e prevenzione del cyberbullismo. Il progetto è nelle prime fasi di sviluppo e rispetta come vincolo bloccante il GDPR e la normativa italiana su privacy e minori. Documentazione: https://eduwisp.org/docs/"
+    documentation: "https://eduwisp.org/docs/"
+    features:
+      - "App per lo studente sul tablet della scuola"
+  en:
+    shortDescription: "EduWISP — Student app"
+    longDescription: "Android app for students, on the school tablet only and without Internet access: their apps, app request outcomes with the teacher's reason, adult students' choice about family access, and the tablet's rules in plain words. Part of EduWISP, a free and open-source platform to manage school-owned digital devices, with MDM, school management, family control and cyberbullying prevention. The project is in early development and treats GDPR and Italian law on privacy and minors as a blocking constraint. Documentation: https://eduwisp.org/docs/en/"
+    documentation: "https://eduwisp.org/docs/en/"
+    features:
+      - "Student app on the school tablet"
+
+legal:
+  license: AGPL-3.0-or-later
+  mainCopyrightOwner: Michele Salerno
+
+organisation:
+  name: EduWISP
+  uri: "https://github.com/EduWISP"
+
+maintenance:
+  type: community
+  contacts:
+    - name: Michele Salerno
+
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - it
+    - en

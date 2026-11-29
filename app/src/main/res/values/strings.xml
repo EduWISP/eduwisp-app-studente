@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<resources>
+    <string name="app_name">EduWISP Studente</string>
+
+    <string name="tab_app">Le mie app</string>
+    <string name="tab_richieste">Richieste</string>
+    <string name="tab_famiglia">Famiglia</string>
+    <string name="tab_regole">Regole</string>
+
+    <string name="aggiorna">Aggiorna</string>
+    <string name="aggiornamento_chiesto">Il tablet si sta aggiornando con la scuola.</string>
+    <string name="ultimo_aggiornamento">Ultimo aggiornamento: %1$s</string>
+    <string name="mai_aggiornato">Il tablet non si è ancora collegato alla scuola.</string>
+
+    <string name="dpc_assente">Su questo tablet manca l\'app di gestione della scuola (EduWISP). Questa app funziona solo sui tablet della scuola.</string>
+    <string name="non_autorizzata">L\'app di gestione del tablet non riconosce questa app. Chiedi aiuto all\'assistenza informatica della scuola.</string>
+    <string name="versione_diversa">Questa app e l\'app di gestione del tablet hanno versioni diverse. Chiedi di aggiornarle all\'assistenza informatica della scuola.</string>
+    <string name="stato_not_configured">Il tablet non è ancora collegato a una scuola.</string>
+    <string name="stato_waiting">Il tablet si sta collegando alla scuola.</string>
+    <string name="stato_retired">Questo tablet non è più gestito dalla scuola.</string>
+
+    <string name="sez_sbloccate">Sbloccate dal docente</string>
+    <string name="sbloccata_fino">fino alle %1$s</string>
+    <string name="sez_obbligatorie">Installate dalla scuola</string>
+    <string name="sez_consentite">Puoi usarle</string>
+    <string name="sez_sospese">Sospese dalla scuola</string>
+    <string name="senza_elenco">La scuola non usa un elenco di app consentite: blocca solo le app vietate.</string>
+    <string name="nessuna_app">Nessuna app.</string>
+    <string name="in_installazione">in installazione</string>
+    <string name="apri">Apri</string>
+    <string name="vietata">Vietata per tutti (per esempio social, VPN, Tor): non si può chiedere.</string>
+    <string name="chiedi">Chiedi alla scuola</string>
+    <string name="chiedi_ancora">Chiedi di nuovo</string>
+    <string name="chiedi_titolo">Chiedere «%1$s» alla scuola?</string>
+    <string name="chiedi_spiegazione">Decide un docente della tua classe. La tua richiesta e la motivazione le vedono i docenti della classe, il coordinatore, il dirigente e la tua famiglia.</string>
+    <string name="chiedi_nota">Perché ti serve? (facoltativo)</string>
+    <string name="invia">Invia</string>
+    <string name="annulla">Annulla</string>
+    <string name="richiesta_inviata">Richiesta pronta: parte appena il tablet è collegato.</string>
+    <string name="richiesta_non_inviata">Non è stato possibile chiedere questa app.</string>
+
+    <string name="stato_pending">In attesa</string>
+    <string name="stato_approved">Approvata</string>
+    <string name="stato_rejected">Respinta</string>
+    <string name="stato_sending">In invio</string>
+    <string name="stato_not_personal">Da un tablet condiviso non si possono chiedere app.</string>
+    <string name="stato_error">Non inviata: riprova.</string>
+
+    <string name="nessuna_richiesta">Non hai ancora chiesto app. Le app sospese sono in «Le mie app».</string>
+    <string name="chiesta_il">Chiesta il %1$s</string>
+    <string name="decisa_il">Decisa il %1$s</string>
+    <string name="motivazione_docente">Il docente ha scritto: %1$s</string>
+    <string name="famiglia_favorevole">La tua famiglia è d\'accordo.</string>
+    <string name="famiglia_nessun_parere">Nessun parere della famiglia.</string>
+
+    <string name="famiglia_titolo">La tua famiglia e i tuoi dati</string>
+    <string name="famiglia_spiegazione">Hai 18 anni: decidi tu se i tuoi familiari possono continuare a vedere i tuoi dati della scuola (classe, tablet, app e richieste). Puoi cambiare idea quando vuoi.</string>
+    <string name="famiglia_nessuna">Non hai ancora scelto: per ora la tua famiglia non vede i tuoi dati.</string>
+    <string name="famiglia_si">Hai scelto di lasciare l\'accesso alla tua famiglia.</string>
+    <string name="famiglia_no">Hai scelto di non lasciare l\'accesso alla tua famiglia.</string>
+    <string name="famiglia_in_invio">Scelta registrata sul tablet: arriva alla scuola appena il tablet è collegato.</string>
+    <string name="famiglia_consenti">Lascia l\'accesso</string>
+    <string name="famiglia_nega">Non lasciare l\'accesso</string>
+    <string name="famiglia_conferma_titolo">Conferma che sei tu</string>
+    <string name="famiglia_conferma_si">I tuoi familiari potranno vedere i tuoi dati della scuola.</string>
+    <string name="famiglia_conferma_no">I tuoi familiari non vedranno più i tuoi dati della scuola.</string>
+    <string name="famiglia_serve_blocco">Per scegliere serve il blocco schermo (PIN, sequenza o password) sul tablet.</string>
+
+    <string name="regole_titolo">Le regole del tablet</string>
+    <string name="regole_gestito">Questo tablet è della scuola ed è gestito con EduWISP. La scuola decide quali app puoi usare e alcune impostazioni.</string>
+    <string name="regole_cosa_vede">Cosa sa la scuola: le app che chiedi, con la tua motivazione; lo stato del tablet (se rispetta le regole e quando si è collegato).</string>
+    <string name="regole_cosa_non_vede">Cosa la scuola NON vede: l\'elenco delle tue app, i siti che visiti, i messaggi, le foto e la posizione. Se apri un\'app vietata non parte nessuna segnalazione.</string>
+    <string name="regole_attive">Impostazioni attive</string>
+    <string name="regola_camera_disabled">Fotocamera disattivata</string>
+    <string name="regola_screen_capture_disabled">Screenshot e registrazione dello schermo disattivati</string>
+    <string name="regola_nessuna">Nessuna impostazione particolare.</string>
+    <string name="regole_diritti">Puoi chiedere alla scuola di vedere i dati che ha su di te. Se hai meno di 18 anni puoi farlo con la tua famiglia.</string>
+    <string name="informativa">Leggi l\'informativa completa</string>
+    <string name="informativa_url">https://eduwisp.org/docs/sicurezza-privacy/app-studente/</string>
+    <string name="basato_su">Basato su EduWISP — https://github.com/EduWISP · versione %1$s · software libero AGPL-3.0</string>
+</resources>

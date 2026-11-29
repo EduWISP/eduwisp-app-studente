@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Michele Salerno e i contributori di EduWISP
+package org.eduwisp.studente.ponte
+
+import android.content.Context
+import android.net.Uri
+import android.os.Bundle
+import org.json.JSONException
+import org.json.JSONObject
+
+/** Esito della lettura dal DPC. */
+sealed interface Lettura {
+    data class Pronta(val vista: Vista) : Lettura
+
+    /** Il DPC non c'è, è di una versione diversa o non si fida di questa app (firma diversa). */
+    data class NonDisponibile(val motivo: Motivo) : Lettura
+
+    enum class Motivo { DPC_ASSENTE, NON_AUTORIZZATA, VERSIONE }
+}
+
+/** Canale con il DPC sullo stesso tablet (ADR-0023): l'app non ha accesso a Internet. */
+class Ponte(private val context: Context) {
+    fun leggi(): Lettura = try {
+        val json = chiama(VIEW)?.getString(KEY_JSON) ?: return Lettura.NonDisponibile(Lettura.Motivo.DPC_ASSENTE)
+        Lettura.Pronta(Vista.leggi(JSONObject(json)))
+    } catch (e: SecurityException) {
+        Lettura.NonDisponibile(Lettura.Motivo.NON_AUTORIZZATA)
+    } catch (e: IllegalArgumentException) {
+        // Provider assente (Android) o versione del canale diversa (Vista.leggi).
+        Lettura.NonDisponibile(if (e.message?.contains("canale") == true) Lettura.Motivo.VERSIONE else Lettura.Motivo.DPC_ASSENTE)
+    } catch (e: JSONException) {
+        Lettura.NonDisponibile(Lettura.Motivo.VERSIONE)
+    }
+
+    /** Chiede alla scuola un'app sospesa (ADR-0021); [nota] facoltativa. */
+    fun chiedi(id: String, nota: String): Boolean =
+        esito(chiama(REQUEST, Bundle().apply { putString(KEY_ID, id); putString(KEY_NOTE, nota.trim().take(300)) }))
+
+    /** Da chiamare solo dopo la conferma con il blocco schermo (ADR-0018). */
+    fun sceltaFamiglia(consenti: Boolean): Boolean =
+        esito(chiama(FAMILY_CHOICE, Bundle().apply { putBoolean(KEY_GRANTED, consenti) }))
+
+    fun sincronizza(): Boolean = esito(chiama(SYNC))
+
+    private fun esito(b: Bundle?) = b?.getBoolean(KEY_OK, false) == true
+
+    private fun chiama(metodo: String, extra: Bundle? = null): Bundle? = try {
+        context.contentResolver.call(URI, metodo, null, extra)
+    } catch (e: SecurityException) {
+        if (metodo == VIEW) throw e else null
+    } catch (e: IllegalArgumentException) {
+        if (metodo == VIEW) throw e else null
+    }
+
+    companion object {
+        const val AUTORITA = "org.eduwisp.dpc.studente"
+        val URI: Uri = Uri.parse("content://$AUTORITA")
+        private const val VIEW = "view"
+        private const val REQUEST = "request"
+        private const val FAMILY_CHOICE = "family_choice"
+        private const val SYNC = "sync"
+        private const val KEY_JSON = "json"
+        private const val KEY_ID = "id"
+        private const val KEY_NOTE = "note"
+        private const val KEY_GRANTED = "granted"
+        private const val KEY_OK = "ok"
+    }
+}
