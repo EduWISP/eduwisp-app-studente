@@ -104,7 +104,16 @@ fun StudenteApp(lettura: Lettura?, @StringRes avviso: Int?, azioni: Azioni) {
                                 selected = s == scelta,
                                 onClick = { scelta = s },
                                 icon = { Icon(painterResource(R.drawable.ic_eduwisp), contentDescription = null) },
-                                label = { Text(stringResource(s.titolo)) },
+                                label = {
+                                    val inAttesa = vista.richieste.count { it.stato in setOf("pending", "sending") }
+                                    Text(
+                                        if (s == Scheda.RICHIESTE && inAttesa > 0) {
+                                            stringResource(R.string.tab_richieste_in_attesa, inAttesa)
+                                        } else {
+                                            stringResource(s.titolo)
+                                        },
+                                    )
+                                },
                             )
                         }
                     }

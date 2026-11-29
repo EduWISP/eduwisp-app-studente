@@ -5,6 +5,7 @@
 
     <string name="tab_app">Le mie app</string>
     <string name="tab_richieste">Richieste</string>
+    <string name="tab_richieste_in_attesa">Richieste (%1$d)</string>
     <string name="tab_famiglia">Famiglia</string>
     <string name="tab_regole">Regole</string>
 
