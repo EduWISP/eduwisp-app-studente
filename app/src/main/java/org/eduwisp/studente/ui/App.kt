@@ -5,6 +5,7 @@ package org.eduwisp.studente.ui
 import android.content.Intent
 import android.net.Uri
 import android.text.format.DateFormat
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -64,8 +65,11 @@ class Azioni(
     val chiudiAvviso: () -> Unit,
 )
 
-private enum class Scheda(@StringRes val titolo: Int) {
-    APP(R.string.tab_app), RICHIESTE(R.string.tab_richieste), FAMIGLIA(R.string.tab_famiglia), REGOLE(R.string.tab_regole)
+private enum class Scheda(@StringRes val titolo: Int, @DrawableRes val icona: Int) {
+    APP(R.string.tab_app, R.drawable.ic_app),
+    RICHIESTE(R.string.tab_richieste, R.drawable.ic_richieste),
+    FAMIGLIA(R.string.tab_famiglia, R.drawable.ic_famiglia),
+    REGOLE(R.string.tab_regole, R.drawable.ic_regole),
 }
 
 private val colori = lightColorScheme(
@@ -103,7 +107,7 @@ fun StudenteApp(lettura: Lettura?, @StringRes avviso: Int?, azioni: Azioni) {
                             NavigationBarItem(
                                 selected = s == scelta,
                                 onClick = { scelta = s },
-                                icon = { Icon(painterResource(R.drawable.ic_eduwisp), contentDescription = null) },
+                                icon = { Icon(painterResource(s.icona), contentDescription = null) },
                                 label = {
                                     val inAttesa = vista.richieste.count { it.stato in setOf("pending", "sending") }
                                     Text(
@@ -328,6 +332,8 @@ private fun LazyListScope.famiglia(vista: Vista, azioni: Azioni) {
 private val regoleNote = mapOf(
     "camera_disabled" to R.string.regola_camera_disabled,
     "screen_capture_disabled" to R.string.regola_screen_capture_disabled,
+    "vpn_config_disabled" to R.string.regola_vpn_config_disabled,
+    "private_dns_config_disabled" to R.string.regola_private_dns_config_disabled,
 )
 
 private fun LazyListScope.regole(vista: Vista) {

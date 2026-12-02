@@ -75,6 +75,8 @@
     <string name="regole_attive">Active settings</string>
     <string name="regola_camera_disabled">Camera turned off</string>
     <string name="regola_screen_capture_disabled">Screenshots and screen recording turned off</string>
+    <string name="regola_vpn_config_disabled">VPNs cannot be added or changed</string>
+    <string name="regola_private_dns_config_disabled">Private DNS cannot be changed</string>
     <string name="regola_nessuna">No special settings.</string>
     <string name="regole_diritti">You can ask the school to see the data it has about you. If you are under 18 you can do it with your family.</string>
     <string name="informativa">Read the full privacy policy</string>
