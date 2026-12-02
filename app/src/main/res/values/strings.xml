@@ -75,6 +75,8 @@
     <string name="regole_attive">Impostazioni attive</string>
     <string name="regola_camera_disabled">Fotocamera disattivata</string>
     <string name="regola_screen_capture_disabled">Screenshot e registrazione dello schermo disattivati</string>
+    <string name="regola_vpn_config_disabled">Non si possono aggiungere o modificare VPN</string>
+    <string name="regola_private_dns_config_disabled">Non si può cambiare il DNS privato</string>
     <string name="regola_nessuna">Nessuna impostazione particolare.</string>
     <string name="regole_diritti">Puoi chiedere alla scuola di vedere i dati che ha su di te. Se hai meno di 18 anni puoi farlo con la tua famiglia.</string>
     <string name="informativa">Leggi l\'informativa completa</string>
