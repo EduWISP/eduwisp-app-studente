@@ -334,6 +334,7 @@ private val regoleNote = mapOf(
     "screen_capture_disabled" to R.string.regola_screen_capture_disabled,
     "vpn_config_disabled" to R.string.regola_vpn_config_disabled,
     "private_dns_config_disabled" to R.string.regola_private_dns_config_disabled,
+    "accounts_config_disabled" to R.string.regola_accounts_config_disabled,
 )
 
 private fun LazyListScope.regole(vista: Vista) {

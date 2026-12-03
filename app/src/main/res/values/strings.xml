@@ -82,4 +82,6 @@
     <string name="informativa">Leggi l\'informativa completa</string>
     <string name="informativa_url">https://eduwisp.org/docs/sicurezza-privacy/app-studente/</string>
     <string name="basato_su">Basato su EduWISP — https://github.com/EduWISP · versione %1$s · software libero AGPL-3.0</string>
+    <string name="regola_accounts_config_disabled">Non si possono aggiungere o togliere account</string>
+    <string name="nome_corto">Studente</string>
 </resources>
