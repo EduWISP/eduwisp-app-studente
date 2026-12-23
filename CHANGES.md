@@ -2,6 +2,8 @@
 
 ## Non rilasciato / Unreleased
 
+- Strumenti di build aggiornati: Gradle 9.9.4, Android Gradle Plugin 9.5.3 (Kotlin integrato), Kotlin 2.4.21 (la più recente supportata da CodeQL), Compose BOM 2026.12.00, compileSdk 37.1 (targetSdk invariato). / *Build tools updated: Gradle 9.9.4, AGP 9.5.3 with built-in Kotlin, Kotlin 2.5.0, Compose BOM 2026.12.00, compileSdk 37.1; targetSdk unchanged.*
+
 - 0.1.3 — Nome corto «Studente» e icona propria. «Regole» mostra anche il blocco degli account. / *0.1.3 — The Rules tab lists the account restriction.*
 - 0.1.2 — Dalle prove sul tablet vero: icone della barra in basso (prima erano quadrati pieni) e «Regole» mostra anche il blocco delle modifiche a VPN e DNS privato. / *0.1.2 — Proper bottom bar icons; the Rules tab also lists the VPN and private DNS restrictions.*
 - 0.1.1 — La scheda «Richieste» mostra quante richieste sono in attesa; prima versione aggiornata dal DPC con l'APK del server (DPC 0.7.0). / *0.1.1 — Pending requests count on the Requests tab.*
