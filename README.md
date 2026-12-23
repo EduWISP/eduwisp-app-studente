@@ -13,7 +13,7 @@ App Android per lo studente, **solo sul tablet della scuola** ([ADR-0023](https:
 | Famiglia | solo dai 18 anni: la scelta sull'accesso dei familiari, confermata con il blocco schermo ([ADR-0018](https://eduwisp.org/docs/decisioni/0018-interfaccia-per-ruoli/)) |
 | Regole | cosa la scuola vede e non vede, impostazioni attive, informativa |
 
-> 🧪 **Stato: prototipo v0.** Provata sull'emulatore Android 15 con il DPC 0.6.0 registrato sulla [demo](https://demo.eduwisp.org) (solo dati fittizi).
+> 🧪 **Stato: prototipo v0.** Provata sull'emulatore Android 15 con il DPC 0.6.0 registrato sulla [demo](https://demo-school.eduwisp.org) (solo dati fittizi).
 
 🇬🇧 *Android app for students, on the school tablet only (ADR-0023): no account, no password and no Internet access; it talks only to the EduWISP DPC on the same tablet through a signature-protected local channel. Tabs: my apps (unlocked, required, allowed; ask the school for suspended apps), requests (status, teacher's reason, whether the family agrees), family (adult students' choice, confirmed with the screen lock), rules (what the school sees and does not see). **Status: prototype v0.***
 

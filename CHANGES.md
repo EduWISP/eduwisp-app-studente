@@ -2,6 +2,7 @@
 
 ## Non rilasciato / Unreleased
 
+- Indirizzo della demo aggiornato: `demo.eduwisp.org` non esiste più, ora `demo-school.eduwisp.org` (scuola) e `demo-family.eduwisp.org` (famiglia). / *Demo address updated: `demo.eduwisp.org` no longer exists.*
 - Strumenti di build aggiornati: Gradle 9.9.4, Android Gradle Plugin 9.5.3 (Kotlin integrato), Kotlin 2.4.21 (la più recente supportata da CodeQL), Compose BOM 2026.12.00, compileSdk 37.1 (targetSdk invariato). / *Build tools updated: Gradle 9.9.4, AGP 9.5.3 with built-in Kotlin, Kotlin 2.5.0, Compose BOM 2026.12.00, compileSdk 37.1; targetSdk unchanged.*
 
 - 0.1.3 — Nome corto «Studente» e icona propria. «Regole» mostra anche il blocco degli account. / *0.1.3 — The Rules tab lists the account restriction.*
