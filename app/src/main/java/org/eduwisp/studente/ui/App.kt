@@ -52,6 +52,7 @@ import org.eduwisp.studente.R
 import org.eduwisp.studente.ponte.AppConsentita
 import org.eduwisp.studente.ponte.AppSospesa
 import org.eduwisp.studente.ponte.Docente
+import org.eduwisp.studente.ponte.EsitoSos
 import org.eduwisp.studente.ponte.Lettura
 import org.eduwisp.studente.ponte.Richiesta
 import org.eduwisp.studente.ponte.Segnalazione
@@ -67,6 +68,8 @@ class Azioni(
     val chiudiAvviso: () -> Unit,
     val docenti: (fatto: (List<Docente>?, String?) -> Unit) -> Unit = { it(null, null) },
     val segnala: (Segnalazione, fatto: (String?) -> Unit) -> Unit = { _, fatto -> fatto(null) },
+    val sos: (fatto: (EsitoSos) -> Unit) -> Unit = { it(EsitoSos(null, null, 0, "dpc")) },
+    val annullaSos: (id: String, fatto: (String?) -> Unit) -> Unit = { _, fatto -> fatto(null) },
 )
 
 private enum class Scheda(@StringRes val titolo: Int, @DrawableRes val icona: Int) {

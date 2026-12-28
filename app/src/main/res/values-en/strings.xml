@@ -110,4 +110,14 @@
     <string name="errore_tablet_condiviso">Reports cannot be sent from a shared tablet: use your own tablet or talk to a trusted adult.</string>
     <string name="errore_non_pronto">The tablet is not connected to the school yet.</string>
     <string name="errore_generico">The report was not sent. Try again or talk to a trusted adult.</string>
+    <string name="sos_titolo">SOS</string>
+    <string name="sos_tieni_premuto">Hold for SOS</string>
+    <string name="sos_spiega">It goes after 2 seconds: teachers, the head teacher and your parents get it at once, with the place in the school where you are.</string>
+    <string name="sos_invio">Sending SOS…</string>
+    <string name="sos_inviato">SOS sent: teachers and your parents have the alert.</string>
+    <string name="sos_zona">They are coming to: %1$s</string>
+    <string name="sos_senza_zona">Your position is not available: if you can, move to where there are other people.</string>
+    <string name="sos_annulla">It was a mistake: cancel (%1$d)</string>
+    <string name="sos_errore_consiglio">Find an adult now or call 112.</string>
+    <string name="sos_riprova">Try again</string>
 </resources>

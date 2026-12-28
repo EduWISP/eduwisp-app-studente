@@ -64,6 +64,18 @@ class MainActivity : ComponentActivity() {
                     principale.post { fatto(elenco, errore) }
                 }
             },
+            sos = { fatto ->
+                lavoro.execute {
+                    val e = ponte.sos()
+                    principale.post { fatto(e) }
+                }
+            },
+            annullaSos = { id, fatto ->
+                lavoro.execute {
+                    val e = ponte.annullaSos(id)
+                    principale.post { fatto(e) }
+                }
+            },
             segnala = { s, fatto ->
                 lavoro.execute {
                     val errore = ponte.segnala(s)
