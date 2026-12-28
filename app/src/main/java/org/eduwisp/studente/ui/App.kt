@@ -51,8 +51,10 @@ import org.eduwisp.studente.BuildConfig
 import org.eduwisp.studente.R
 import org.eduwisp.studente.ponte.AppConsentita
 import org.eduwisp.studente.ponte.AppSospesa
+import org.eduwisp.studente.ponte.Docente
 import org.eduwisp.studente.ponte.Lettura
 import org.eduwisp.studente.ponte.Richiesta
+import org.eduwisp.studente.ponte.Segnalazione
 import org.eduwisp.studente.ponte.Vista
 import java.util.Date
 
@@ -63,6 +65,8 @@ class Azioni(
     val sceglieFamiglia: (consenti: Boolean) -> Unit,
     val apri: (id: String) -> Unit,
     val chiudiAvviso: () -> Unit,
+    val docenti: (fatto: (List<Docente>?, String?) -> Unit) -> Unit = { it(null, null) },
+    val segnala: (Segnalazione, fatto: (String?) -> Unit) -> Unit = { _, fatto -> fatto(null) },
 )
 
 private enum class Scheda(@StringRes val titolo: Int, @DrawableRes val icona: Int) {
@@ -70,6 +74,7 @@ private enum class Scheda(@StringRes val titolo: Int, @DrawableRes val icona: In
     RICHIESTE(R.string.tab_richieste, R.drawable.ic_richieste),
     FAMIGLIA(R.string.tab_famiglia, R.drawable.ic_famiglia),
     REGOLE(R.string.tab_regole, R.drawable.ic_regole),
+    AIUTO(R.string.tab_aiuto, R.drawable.ic_aiuto),
 }
 
 private val colori = lightColorScheme(
@@ -139,6 +144,7 @@ fun StudenteApp(lettura: Lettura?, @StringRes avviso: Int?, azioni: Azioni) {
                         Scheda.RICHIESTE -> richieste(vista)
                         Scheda.FAMIGLIA -> famiglia(vista, azioni)
                         Scheda.REGOLE -> regole(vista)
+                        Scheda.AIUTO -> aiuto(azioni)
                     }
                     item { Column(Modifier.padding(bottom = 16.dp)) {} }
                 }

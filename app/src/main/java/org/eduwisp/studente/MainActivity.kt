@@ -58,6 +58,18 @@ class MainActivity : ComponentActivity() {
             sceglieFamiglia = ::chiediConferma,
             apri = { id -> packageManager.getLaunchIntentForPackage(id)?.let(::startActivity) },
             chiudiAvviso = { avviso.value = null },
+            docenti = { fatto ->
+                lavoro.execute {
+                    val (elenco, errore) = ponte.docenti()
+                    principale.post { fatto(elenco, errore) }
+                }
+            },
+            segnala = { s, fatto ->
+                lavoro.execute {
+                    val errore = ponte.segnala(s)
+                    principale.post { fatto(errore) }
+                }
+            },
         )
         setContent { StudenteApp(lettura.value, avviso.value, azioni) }
     }
