@@ -2,6 +2,8 @@
 
 ## Non rilasciato / Unreleased
 
+- Segnalazioni: si sceglie chi riguarda (me, oppure uno o più compagni che non hanno il coraggio di segnalare). Prima dell'invio una conferma spiega che la segnalazione non è anonima, chi la riceve (genitori, coordinatore, dirigente e vicepresidi, referente per il bullismo) e che una segnalazione falsa fatta di proposito incide sul voto di comportamento. / *Reports: who they concern, and a confirmation explaining they are not anonymous.*
+
 ## 0.2.0 — 2026-12-28
 
 - SOS (ADR-0045, proposta): in cima alla scheda «Aiuto», si tiene premuto 2 secondi e parte; mostra la zona in cui lo cercano e permette di annullarlo per qualche secondo. Serve il DPC con i metodi `sos` e `sos_cancel`.

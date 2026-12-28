@@ -120,4 +120,12 @@
     <string name="sos_annulla">Era un errore: annulla (%1$d)</string>
     <string name="sos_errore_consiglio">Cerca subito un adulto o chiama il 112.</string>
     <string name="sos_riprova">Riprova</string>
+    <string name="segnala_chi_riguarda">Chi riguarda?</string>
+    <string name="riguarda_me">Me</string>
+    <string name="riguarda_compagni">Uno o più compagni</string>
+    <string name="segnala_conferma_titolo">Prima di inviare</string>
+    <string name="segnala_conferma_bullismo">La segnalazione non è anonima: porta il tuo nome. La ricevono i tuoi genitori, il coordinatore della tua classe, il referente per il bullismo, il dirigente e i vicepresidi. Puoi segnalare anche per un compagno che non ha il coraggio di farlo. Una segnalazione falsa fatta di proposito è una mancanza grave e incide sul voto di comportamento.</string>
+    <string name="segnala_conferma_docente">La segnalazione non è anonima: porta il tuo nome. La ricevono i tuoi genitori, il coordinatore della tua classe, il dirigente e i vicepresidi; il docente segnalato non la vede. Puoi segnalare anche quello che succede a dei compagni. Una segnalazione falsa fatta di proposito è una mancanza grave e incide sul voto di comportamento.</string>
+    <string name="segnala_conferma_si">Ho capito, invia</string>
+    <string name="segnala_conferma_no">Torna indietro</string>
 </resources>
