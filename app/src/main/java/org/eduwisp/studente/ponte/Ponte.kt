@@ -5,6 +5,7 @@ package org.eduwisp.studente.ponte
 import android.content.Context
 import android.net.Uri
 import android.os.Bundle
+import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -17,6 +18,11 @@ sealed interface Lettura {
 
     enum class Motivo { DPC_ASSENTE, NON_AUTORIZZATA, VERSIONE }
 }
+
+data class Docente(val id: Int, val nome: String)
+
+/** Segnalazione da inviare: [tipo] è "bullismo" o "docente", [luogo] "" se non indicato. */
+data class Segnalazione(val tipo: String, val testo: String, val luogo: String, val daQuando: String, val docente: Int?)
 
 /** Canale con il DPC sullo stesso tablet (ADR-0023): l'app non ha accesso a Internet. */
 class Ponte(private val context: Context) {
@@ -42,6 +48,33 @@ class Ponte(private val context: Context) {
 
     fun sincronizza(): Boolean = esito(chiama(SYNC))
 
+    /** Docenti della classe (ADR-0043); in caso di errore il codice dato dal DPC. */
+    fun docenti(): Pair<List<Docente>?, String?> {
+        val b = chiama(REPORT_TEACHERS) ?: return null to ERR_DPC
+        if (!esito(b)) return null to (b.getString(KEY_ERROR) ?: ERR_DPC)
+        return try {
+            val a = JSONArray(b.getString(KEY_JSON) ?: "[]")
+            (0 until a.length()).map { a.getJSONObject(it).let { d -> Docente(d.getInt("id"), d.getString("name")) } } to null
+        } catch (e: JSONException) {
+            null to ERR_DPC
+        }
+    }
+
+    /** Invia una segnalazione (ADR-0043): restituisce null se è partita, altrimenti il codice d'errore. */
+    fun segnala(s: Segnalazione): String? {
+        val b = chiama(
+            REPORT,
+            Bundle().apply {
+                putString(KEY_KIND, s.tipo)
+                putString(KEY_TEXT, s.testo.trim().take(4000))
+                putString(KEY_PLACE, s.luogo)
+                putString(KEY_SINCE, s.daQuando.trim().take(100))
+                s.docente?.let { putInt(KEY_TEACHER, it) }
+            },
+        ) ?: return ERR_DPC
+        return if (esito(b)) null else b.getString(KEY_ERROR) ?: ERR_DPC
+    }
+
     private fun esito(b: Bundle?) = b?.getBoolean(KEY_OK, false) == true
 
     private fun chiama(metodo: String, extra: Bundle? = null): Bundle? = try {
@@ -59,6 +92,15 @@ class Ponte(private val context: Context) {
         private const val REQUEST = "request"
         private const val FAMILY_CHOICE = "family_choice"
         private const val SYNC = "sync"
+        private const val REPORT_TEACHERS = "report_teachers"
+        private const val REPORT = "report"
+        private const val KEY_KIND = "kind"
+        private const val KEY_TEXT = "text"
+        private const val KEY_PLACE = "place"
+        private const val KEY_SINCE = "since"
+        private const val KEY_TEACHER = "teacher"
+        private const val KEY_ERROR = "error"
+        const val ERR_DPC = "dpc"
         private const val KEY_JSON = "json"
         private const val KEY_ID = "id"
         private const val KEY_NOTE = "note"

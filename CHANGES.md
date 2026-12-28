@@ -2,6 +2,8 @@
 
 ## Non rilasciato / Unreleased
 
+- Nuova scheda «Aiuto» (ADR-0043): segnalazione di bullismo e di un docente, con chi la riceve scritto chiaro; «Voglio parlare con qualcuno» con i numeri 19696 e 114, senza avvisare nessuno. Il testo passa dal DPC e non resta sul tablet. Serve il DPC con i metodi `report_teachers` e `report`.
+
 ## 0.1.4 — 24 dicembre 2026
 
 - Indirizzo della demo aggiornato: `demo.eduwisp.org` non esiste più, ora `demo-school.eduwisp.org` (scuola) e `demo-family.eduwisp.org` (famiglia). / *Demo address updated: `demo.eduwisp.org` no longer exists.*
