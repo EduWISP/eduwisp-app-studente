@@ -110,4 +110,14 @@
     <string name="errore_tablet_condiviso">Da un tablet condiviso non si possono fare segnalazioni: usa il tuo tablet o parlane con un adulto di fiducia.</string>
     <string name="errore_non_pronto">Il tablet non è ancora collegato alla scuola.</string>
     <string name="errore_generico">La segnalazione non è partita. Riprova o parlane con un adulto di fiducia.</string>
+    <string name="sos_titolo">SOS</string>
+    <string name="sos_tieni_premuto">Tieni premuto per l’SOS</string>
+    <string name="sos_spiega">Parte dopo 2 secondi: arriva subito ai docenti, alla dirigenza e ai tuoi genitori, con il punto della scuola in cui sei.</string>
+    <string name="sos_invio">Invio dell’SOS…</string>
+    <string name="sos_inviato">SOS inviato: l’avviso è arrivato ai docenti e ai tuoi genitori.</string>
+    <string name="sos_zona">Ti cercano in: %1$s</string>
+    <string name="sos_senza_zona">La posizione non è disponibile: se puoi, spostati dove ci sono altre persone.</string>
+    <string name="sos_annulla">Era un errore: annulla (%1$d)</string>
+    <string name="sos_errore_consiglio">Cerca subito un adulto o chiama il 112.</string>
+    <string name="sos_riprova">Riprova</string>
 </resources>

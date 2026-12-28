@@ -2,6 +2,8 @@
 
 ## Non rilasciato / Unreleased
 
+- SOS (ADR-0045, proposta): in cima alla scheda «Aiuto», si tiene premuto 2 secondi e parte; mostra la zona in cui lo cercano e permette di annullarlo per qualche secondo. Serve il DPC con i metodi `sos` e `sos_cancel`.
+
 - Nuova scheda «Aiuto» (ADR-0043): segnalazione di bullismo e di un docente, con chi la riceve scritto chiaro; «Voglio parlare con qualcuno» con i numeri 19696 e 114, senza avvisare nessuno. Il testo passa dal DPC e non resta sul tablet. Serve il DPC con i metodi `report_teachers` e `report`.
 
 ## 0.1.4 — 24 dicembre 2026

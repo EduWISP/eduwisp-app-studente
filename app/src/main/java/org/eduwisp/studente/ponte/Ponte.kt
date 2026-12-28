@@ -19,6 +19,9 @@ sealed interface Lettura {
     enum class Motivo { DPC_ASSENTE, NON_AUTORIZZATA, VERSIONE }
 }
 
+/** Esito dell'SOS: [id] se è partito, [errore] altrimenti. */
+data class EsitoSos(val id: String?, val zona: String?, val annullaSecondi: Int, val errore: String?)
+
 data class Docente(val id: Int, val nome: String)
 
 /** Segnalazione da inviare: [tipo] è "bullismo" o "docente", [luogo] "" se non indicato. */
@@ -60,6 +63,18 @@ class Ponte(private val context: Context) {
         }
     }
 
+    /** SOS (ADR-0045): il DPC ascolta i beacon per pochi secondi e lo manda. */
+    fun sos(): EsitoSos {
+        val b = chiama(SOS) ?: return EsitoSos(null, null, 0, ERR_DPC)
+        if (!esito(b)) return EsitoSos(null, null, 0, b.getString(KEY_ERROR) ?: ERR_DPC)
+        return EsitoSos(b.getString(KEY_ID), b.getString(KEY_ZONE), b.getInt(KEY_UNDO, 0), null)
+    }
+
+    fun annullaSos(id: String): String? {
+        val b = chiama(SOS_CANCEL, Bundle().apply { putString(KEY_ID, id) }) ?: return ERR_DPC
+        return if (esito(b)) null else b.getString(KEY_ERROR) ?: ERR_DPC
+    }
+
     /** Invia una segnalazione (ADR-0043): restituisce null se è partita, altrimenti il codice d'errore. */
     fun segnala(s: Segnalazione): String? {
         val b = chiama(
@@ -94,6 +109,10 @@ class Ponte(private val context: Context) {
         private const val SYNC = "sync"
         private const val REPORT_TEACHERS = "report_teachers"
         private const val REPORT = "report"
+        private const val SOS = "sos"
+        private const val SOS_CANCEL = "sos_cancel"
+        private const val KEY_ZONE = "zone"
+        private const val KEY_UNDO = "undo_seconds"
         private const val KEY_KIND = "kind"
         private const val KEY_TEXT = "text"
         private const val KEY_PLACE = "place"

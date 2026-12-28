@@ -3,6 +3,21 @@
 package org.eduwisp.studente.ui
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CardDefaults
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -39,6 +54,7 @@ import org.eduwisp.studente.ponte.Segnalazione
 
 /** Scheda «Aiuto» (ADR-0043): segnalazioni e numeri a cui chiedere aiuto. */
 internal fun LazyListScope.aiuto(azioni: Azioni) {
+    item { Sos(azioni) }
     item {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -166,3 +182,108 @@ internal fun testoErrore(codice: String) = when (codice) {
     "not_ready" -> R.string.errore_non_pronto
     else -> R.string.errore_generico
 }
+
+
+/**
+ * SOS (ADR-0045): si tiene premuto 2 secondi, poi parte subito. Per qualche secondo si può
+ * annullare («era un errore»). Il testo è volutamente breve: chi lo usa ha fretta.
+ */
+@Composable
+private fun Sos(azioni: Azioni) {
+    var stato by rememberSaveable { mutableStateOf("pronto") } // pronto, invio, inviato, errore
+    var id by rememberSaveable { mutableStateOf<String?>(null) }
+    var zona by rememberSaveable { mutableStateOf<String?>(null) }
+    var errore by rememberSaveable { mutableStateOf<String?>(null) }
+    var restano by rememberSaveable { mutableStateOf(0) }
+    var premuto by remember { mutableStateOf(false) }
+    val avanzamento = remember { Animatable(0f) }
+    LaunchedEffect(premuto) {
+        if (premuto && stato == "pronto") {
+            avanzamento.snapTo(0f)
+            avanzamento.animateTo(1f, tween(TENERE_MS, easing = LinearEasing))
+            stato = "invio"
+            azioni.sos { e ->
+                if (e.id != null) {
+                    stato = "inviato"
+                    id = e.id
+                    zona = e.zona
+                    restano = e.annullaSecondi
+                } else {
+                    stato = "errore"
+                    errore = e.errore
+                }
+            }
+        } else if (!premuto && stato == "pronto") {
+            avanzamento.snapTo(0f)
+        }
+    }
+    LaunchedEffect(stato, restano) {
+        if (stato == "inviato" && restano > 0) {
+            delay(1000)
+            restano -= 1
+        }
+    }
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            when (stato) {
+                "pronto" -> {
+                    Text(stringResource(R.string.sos_titolo), fontWeight = FontWeight.Bold)
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(72.dp)
+                            .background(MaterialTheme.colorScheme.error, RoundedCornerShape(12.dp))
+                            .pointerInput(Unit) {
+                                detectTapGestures(onPress = {
+                                    premuto = true
+                                    tryAwaitRelease()
+                                    premuto = false
+                                })
+                            }
+                            .semantics { role = Role.Button },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Box(
+                            Modifier
+                                .align(Alignment.CenterStart)
+                                .fillMaxWidth(avanzamento.value)
+                                .height(72.dp)
+                                .background(Color.Black.copy(alpha = 0.25f), RoundedCornerShape(12.dp)),
+                        )
+                        Text(stringResource(R.string.sos_tieni_premuto), color = MaterialTheme.colorScheme.onError, fontWeight = FontWeight.Bold)
+                    }
+                    Text(stringResource(R.string.sos_spiega), style = MaterialTheme.typography.bodySmall)
+                }
+                "invio" -> Text(stringResource(R.string.sos_invio), fontWeight = FontWeight.Bold)
+                "inviato" -> {
+                    Text(stringResource(R.string.sos_inviato), fontWeight = FontWeight.Bold)
+                    Text(zona?.let { stringResource(R.string.sos_zona, it) } ?: stringResource(R.string.sos_senza_zona))
+                    if (restano > 0) {
+                        OutlinedButton(onClick = {
+                            id?.let { uid ->
+                                azioni.annullaSos(uid) { e ->
+                                    if (e == null) {
+                                        stato = "pronto"
+                                        id = null
+                                    } else {
+                                        errore = e
+                                    }
+                                }
+                            }
+                        }) { Text(stringResource(R.string.sos_annulla, restano)) }
+                    }
+                }
+                else -> {
+                    Text(stringResource(testoErrore(errore ?: "")), color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.sos_errore_consiglio))
+                    Button(onClick = { stato = "pronto"; errore = null }) { Text(stringResource(R.string.sos_riprova)) }
+                }
+            }
+        }
+    }
+}
+
+private const val TENERE_MS = 2000
