@@ -25,7 +25,15 @@ data class EsitoSos(val id: String?, val zona: String?, val annullaSecondi: Int,
 data class Docente(val id: Int, val nome: String)
 
 /** Segnalazione da inviare: [tipo] è "bullismo" o "docente", [luogo] "" se non indicato. */
-data class Segnalazione(val tipo: String, val testo: String, val luogo: String, val daQuando: String, val docente: Int?)
+data class Segnalazione(
+    val tipo: String,
+    val testo: String,
+    val luogo: String,
+    val daQuando: String,
+    val docente: Int?,
+    /** «me» o «compagni»: per conto di chi non ha il coraggio di segnalare. */
+    val riguarda: String = "me",
+)
 
 /** Canale con il DPC sullo stesso tablet (ADR-0023): l'app non ha accesso a Internet. */
 class Ponte(private val context: Context) {
@@ -85,6 +93,7 @@ class Ponte(private val context: Context) {
                 putString(KEY_PLACE, s.luogo)
                 putString(KEY_SINCE, s.daQuando.trim().take(100))
                 s.docente?.let { putInt(KEY_TEACHER, it) }
+                putString(KEY_ABOUT, s.riguarda)
             },
         ) ?: return ERR_DPC
         return if (esito(b)) null else b.getString(KEY_ERROR) ?: ERR_DPC
@@ -118,6 +127,7 @@ class Ponte(private val context: Context) {
         private const val KEY_PLACE = "place"
         private const val KEY_SINCE = "since"
         private const val KEY_TEACHER = "teacher"
+        private const val KEY_ABOUT = "about"
         private const val KEY_ERROR = "error"
         const val ERR_DPC = "dpc"
         private const val KEY_JSON = "json"

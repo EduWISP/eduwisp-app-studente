@@ -105,18 +105,52 @@ private fun DialogoSegnalazione(
     var luogo by rememberSaveable { mutableStateOf("") }
     var daQuando by rememberSaveable { mutableStateOf("") }
     var docente by rememberSaveable { mutableStateOf<Int?>(null) }
+    var riguarda by rememberSaveable { mutableStateOf<String?>(null) }
+    var conferma by rememberSaveable { mutableStateOf(false) }
     var docenti by remember { mutableStateOf<List<Docente>?>(null) }
     var errore by rememberSaveable { mutableStateOf<String?>(null) }
     var inCorso by rememberSaveable { mutableStateOf(false) }
     if (tipo == "docente") {
         LaunchedEffect(Unit) { azioni.docenti { elenco, e -> docenti = elenco; if (e != null) errore = e } }
     }
-    val pronta = testo.isNotBlank() && (tipo != "docente" || docente != null) && !inCorso
+    val pronta = testo.isNotBlank() && riguarda != null && (tipo != "docente" || docente != null) && !inCorso
+    if (conferma) {
+        // Prima di inviare: non è anonima, chi la riceve, conseguenze di una segnalazione falsa.
+        AlertDialog(
+            onDismissRequest = { conferma = false },
+            title = { Text(stringResource(R.string.segnala_conferma_titolo)) },
+            text = {
+                Text(
+                    stringResource(
+                        if (tipo == "docente") R.string.segnala_conferma_docente else R.string.segnala_conferma_bullismo,
+                    ),
+                )
+            },
+            confirmButton = {
+                Button(onClick = {
+                    conferma = false
+                    inCorso = true
+                    errore = null
+                    azioni.segnala(Segnalazione(tipo, testo, luogo, daQuando, docente, riguarda ?: "me")) { e ->
+                        inCorso = false
+                        if (e == null) onInviata() else errore = e
+                    }
+                }) { Text(stringResource(R.string.segnala_conferma_si)) }
+            },
+            dismissButton = { OutlinedButton(onClick = { conferma = false }) { Text(stringResource(R.string.segnala_conferma_no)) } },
+        )
+    }
     AlertDialog(
         onDismissRequest = { if (!inCorso) onChiudi() },
         title = { Text(stringResource(titolo)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.segnala_chi_riguarda))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("me" to R.string.riguarda_me, "compagni" to R.string.riguarda_compagni).forEach { (k, s) ->
+                        FilterChip(selected = riguarda == k, onClick = { riguarda = k }, label = { Text(stringResource(s)) })
+                    }
+                }
                 if (tipo == "docente") {
                     Text(stringResource(R.string.segnala_quale_docente))
                     docenti?.forEach { d ->
@@ -161,14 +195,7 @@ private fun DialogoSegnalazione(
         confirmButton = {
             Button(
                 enabled = pronta,
-                onClick = {
-                    inCorso = true
-                    errore = null
-                    azioni.segnala(Segnalazione(tipo, testo, luogo, daQuando, docente)) { e ->
-                        inCorso = false
-                        if (e == null) onInviata() else errore = e
-                    }
-                },
+                onClick = { conferma = true },
             ) { Text(stringResource(if (inCorso) R.string.invio_in_corso else R.string.invia)) }
         },
         dismissButton = { OutlinedButton(onClick = onChiudi, enabled = !inCorso) { Text(stringResource(R.string.annulla)) } },

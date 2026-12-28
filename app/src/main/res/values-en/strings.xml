@@ -120,4 +120,12 @@
     <string name="sos_annulla">It was a mistake: cancel (%1$d)</string>
     <string name="sos_errore_consiglio">Find an adult now or call 112.</string>
     <string name="sos_riprova">Try again</string>
+    <string name="segnala_chi_riguarda">Who is it about?</string>
+    <string name="riguarda_me">Me</string>
+    <string name="riguarda_compagni">One or more classmates</string>
+    <string name="segnala_conferma_titolo">Before sending</string>
+    <string name="segnala_conferma_bullismo">This report is not anonymous: it carries your name. Your parents, your class coordinator, the bullying contact person, the head teacher and the deputy heads receive it. You can also report for a classmate who does not dare to. A deliberately false report is a serious offence and affects your conduct mark.</string>
+    <string name="segnala_conferma_docente">This report is not anonymous: it carries your name. Your parents, your class coordinator, the head teacher and the deputy heads receive it; the reported teacher does not see it. You can also report what happens to classmates. A deliberately false report is a serious offence and affects your conduct mark.</string>
+    <string name="segnala_conferma_si">I understand, send</string>
+    <string name="segnala_conferma_no">Go back</string>
 </resources>
